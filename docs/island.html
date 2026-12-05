@@ -1,14 +1,15 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>あーちゃんの無人島・島の景色修正版</title><style>
 *{box-sizing:border-box}body{margin:0;background:#dff5e8;color:#193c35;font-family:system-ui,sans-serif}header{padding:9px;text-align:center;background:#176c59;color:white}h1{font-size:20px;margin:0}small{font-size:12px}#hud{padding:6px;background:#fff8dd;display:flex;justify-content:space-around;gap:4px;flex-wrap:wrap;font-size:13px}#viewport{position:relative;height:min(42dvh,330px);overflow:hidden;background:linear-gradient(#83d5ff 0 47%,#80c957 47% 100%)}#fallback{position:absolute;inset:0;text-align:center;display:flex;align-items:center;justify-content:center;font-size:55px;line-height:1.4;white-space:pre-line;pointer-events:none}#scene{position:relative;width:100%;height:100%;display:block;background:transparent;touch-action:pan-y}#msg{min-height:32px;padding:6px;text-align:center;font-weight:bold;background:#fff}button{font-size:15px;border:2px solid #3b8268;background:white;border-radius:12px;padding:10px;min-height:43px;touch-action:manipulation}button:active{background:#f9db83}.controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:7px}.controls button{min-width:56px}.panel{padding:8px;margin:7px;background:#fff;border-radius:12px}.panel h2{font-size:16px;margin:0 0 6px}#bag{font-size:13px;line-height:1.7}#menu{display:flex;flex-wrap:wrap;gap:5px}#menu button{font-size:13px;padding:7px}#task{font-size:14px;line-height:1.7}.hint{font-size:12px;color:#456}#scene{border-bottom:3px solid #23775e}</style></head><body>
-<header><h1>🏝️ あーちゃんの無人島 v8</h1><small>木を集めて家を作り、食べて生きのびよう！</small></header><div id="hud">❤️ 100　🍽️ 85　☀️ 1日目</div><div id="viewport"><div id="fallback">☀️<br>⛰️ 🌳 🌴<br>🌿 🐔 🐷 🌿</div><canvas id="scene"></canvas></div><div id="msg">まずは食べものを探そう！</div>
+<header><h1>🏝️ あーちゃんの無人島 v9</h1><small>木を集めて家を作り、食べて生きのびよう！</small></header><div id="hud">❤️ 100　🍽️ 85　☀️ 1日目</div><div id="viewport"><div id="fallback">☀️<br>⛰️ 🌳 🌴<br>🌿 🐔 🐷 🌿</div><canvas id="scene"></canvas></div><div id="msg">まずは食べものを探そう！</div>
 <div class="controls"><button id="left">↶ 左を向く</button><button id="forward">⬆ 進む</button><button id="back">⬇ 戻る</button><button id="right">↷ 右を向く</button></div>
 <div class="controls"><button id="get">✋ 調べる・集める</button><button id="hit">⚔️ たたく</button><button id="eat">🍎 食べる</button><button id="save">💾 セーブ</button></div>
 <div class="panel"><h2>🎒 バックパック</h2><div id="bag"></div></div>
 <div class="panel"><h2>🛠️ 作る・建てる</h2><div id="menu"></div><p class="hint">建築パーツは目の前に置くよ。作業台を作ると料理できるよ。</p></div>
 <div class="panel"><h2>🍳 料理の作業台</h2><div id="task">まず作業台を作ってね。</div></div>
 <script>
-document.getElementById('msg').textContent='ゲームを読み込み中…';
+document.getElementById('msg').textContent='ゲームを読み込み中…'; window.onerror=function(m){document.getElementById('msg').textContent='エラー：'+m;};
 </script><script>
+(function(){
 window.addEventListener('error',function(e){document.getElementById('msg').textContent='⚠️ ゲームの読み込みで問題が起きたよ：'+e.message});
 const key='aki-island-v1',W=32,H=32,cv=document.getElementById('scene'),ctx=cv.getContext('2d');
 let s={x:16,y:16,a:0,hp:100,hunger:85,day:1,tick:0,bag:{wood:0,stone:0,apple:1,meat:0,bone:0,egg:0,milk:0,flour:0,chocolate:0,strawberry:0,orange:0,iron:0,copper:0,stick:0},craft:{},walls:[],world:[],wolves:0,cooking:null};
@@ -69,4 +70,5 @@ function hold(id,fn){let e=document.getElementById(id);e.onclick=fn}
 hold('forward',()=>advance(.55));hold('back',()=>advance(-.4));hold('left',()=>{s.a-=.18;render()});hold('right',()=>{s.a+=.18;render()});
 document.getElementById('get').onclick=gather;document.getElementById('hit').onclick=hit;document.getElementById('eat').onclick=eat;document.getElementById('save').onclick=()=>{localStorage.setItem(key,JSON.stringify(s));say('💾 この端末にセーブしたよ！')};
 window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.key==='ArrowUp'||e.key==='w')advance(.5);if(e.key==='ArrowDown'||e.key==='s')advance(-.5);if(e.key==='ArrowLeft'||e.key==='a'){s.a-=.15;render()}if(e.key==='ArrowRight'||e.key==='d'){s.a+=.15;render()}if(e.key===' ')gather()});window.addEventListener('resize',render);try{expandWorld();render();document.getElementById('fallback').style.display='none';setInterval(clockTick,5000);say('冒険スタート！')}catch(e){say('読み込みエラー：'+e.message)}
+})();
 </script><noscript><p style='padding:12px;background:#fff0c0'>ゲームの動く仕組み（JavaScript）がオフになっているよ。</p></noscript></body></html>
